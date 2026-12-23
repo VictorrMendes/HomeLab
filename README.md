@@ -1,118 +1,130 @@
-﻿<h1 align="center">
-  🤖 VMSERVER: Do Notebook Antigo ao Home Server Profissional
-</h1>
+<div align="center">
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Ubuntu_Server-24.04-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white" alt="Grafana" />
-  <img src="https://img.shields.io/badge/n8n-FF6D5W?style=for-the-badge&logo=n8n&logoColor=white" alt="n8n" />
-  <img src="https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" />
-  <img src="https://img.shields.io/badge/Home_Assistant-41BDF5?style=for-the-badge&logo=home-assistant&logoColor=white" alt="Home Assistant" />
-  <img src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=Cloudflare&logoColor=white" alt="Cloudflare" />
-  <img src="https://img.shields.io/badge/Tailscale-VPN-white?style=for-the-badge&logo=tailscale&logoColor=black" alt="Tailscale" />
-</p>
+# 🖥️ HomeLab — VMServer
 
-<p align="center">
-  Transformando um notebook Positivo (com processador Celeron) no cérebro de uma casa inteligente. Uma arquitetura 100% Self-Hosted, orquestrada por fluxos automatizados e Inteligência Artificial.
-</p>
+> Um servidor caseiro self-hosted que reúne automação, inteligência artificial, armazenamento, entretenimento e monitoramento em um único ambiente.
+
+![Status](https://img.shields.io/badge/Status-Em_Evolução-1D9E75?style=flat-square)
+![Ubuntu](https://img.shields.io/badge/Ubuntu_Server-E95420?style=flat-square&logo=ubuntu&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
+![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white)
+![Home Assistant](https://img.shields.io/badge/Home_Assistant-18BCF2?style=flat-square&logo=homeassistant&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-Local_AI-000000?style=flat-square&logo=ollama&logoColor=white)
+
+</div>
 
 ---
 
-## 💡 A Filosofia do Projeto
+## 💡 Sobre o projeto
 
-Dizem que a tecnologia vai dominar o mundo. Eu penso o oposto: estamos apenas começando a dominá-la para moldar a nossa própria realidade. 
+Desde cedo, sempre gostei da ideia de transformar tecnologia em algo que fizesse parte do meu dia a dia — como os assistentes pessoais e as casas inteligentes dos filmes de ficção científica.
 
-Sempre fui fascinado por filmes futuristas com casas inteligentes (como o J.A.R.V.I.S. do Homem de Ferro), onde uma IA gerencia tudo nos bastidores. Resolvi trazer isso para o mundo real, mas eu só tinha um notebook antigo com um modesto processador Celeron que estava encostado.
+O **VMServer** nasceu quando decidi reaproveitar um notebook antigo com processador Celeron para construir meu próprio servidor. O que começou como um pequeno experimento com Linux e Docker se tornou um laboratório pessoal de infraestrutura, automação e desenvolvimento.
 
-O **VMSERVER** nasceu para provar que não precisamos depender exclusivamente das nuvens fechadas das Big Techs. O objetivo foi criar um Assistente Pessoal de verdade, capaz de gerenciar infraestrutura, salvar anotações e controlar a casa através de linguagem natural, rodando 100% localmente.
-
----
-
-## 💻 Especificações de Hardware (O "Frankenstein")
-
-Apesar de ser um hardware modesto, o sistema foi altamente otimizado no nível do Sistema Operacional para rodar dezenas de microsserviços em contêineres sem gargalos.
-
-* **Dispositivo:** Notebook Positivo reaproveitado.
-* **Processador:** Intel(R) Celeron(R) CPU B800 @ 1.50GHz (2 Cores).
-* **Memória RAM:** 5.25 GB Total (com **ZRAM** ativado para otimização de swap).
-* **Armazenamento OS:** SSD 200GB (Partição `/`).
-* **Armazenamento de Dados:** HD Externo de 500GB (Formatado em `ext4` e montado permanente via `/etc/fstab` em `/mnt/dados`).
-* **Energia:** A bateria nativa funciona como um No-Break (UPS), mantendo o servidor online durante quedas.
-* **Lid Switch:** Configurado via `/etc/systemd/logind.conf` (`HandleLidSwitch=ignore`) para não hibernar ao fechar a tampa.
+Hoje, o HomeLab é um ambiente onde posso estudar, hospedar minhas aplicações, experimentar tecnologias e centralizar serviços que utilizo diariamente, com maior controle sobre meus dados.
 
 ---
 
-## 🛠️ Stack Tecnológica & Serviços
+## 📌 O que posso fazer com o HomeLab?
 
-Toda a infraestrutura foi montada utilizando **Docker** para garantir isolamento, fácil atualização e portabilidade.
-
-| Serviço | Porta | Descrição |
-| :--- | :--- | :--- |
-| **Homarr** | `xxxx` | Dashboard principal (Interface High-Tech com Widgets dinâmicos). |
-| **Portainer** | `xxxxx` | Orquestração e gerenciamento visual dos contêineres Docker. |
-| **Nginx Proxy Manager** | `xx` | Gateway de rede e gerenciamento de certificados SSL/Proxy Reverso. |
-| **InfluxDB 2.x** | `xxxx` | Banco de dados Time-Series para armazenamento de métricas do sistema. |
-| **Telegraf** | `xxxx` | Agente coletor de dados (CPU, RAM, Temp) rodando em modo `privileged: true`. |
-| **Grafana** | `xxxx` | Visualização avançada de telemetria (Dashboards dinâmicos via queries Flux). |
-| **Dashdot** | `xxxx` | Backend leve para alimentar os widgets de status em tempo real no Homarr. |
-| **Samba** | `xxx` | Compartilhamento de rede local do HD de 500GB. |
-| **n8n** | `Webhooks`| Plataforma de automação de fluxos (Integrado com Bot do Telegram). |
-| **Home Assistant** | `xxxx` | Hub de automação residencial rodando em modo *Host Network*. |
+| Funcionalidade | Descrição |
+| --- | --- |
+| 🏠 **Casa inteligente** | Controle e automação de dispositivos residenciais com Home Assistant. |
+| ⚡ **Automações** | Criação de workflows, integração entre serviços e execução de tarefas recorrentes com n8n. |
+| ☁️ **Nuvem pessoal** | Armazenamento, sincronização e acesso a arquivos com Nextcloud. |
+| 🎬 **Central de mídia** | Acesso à biblioteca pessoal de filmes, séries e outros conteúdos com Jellyfin e Plex. |
+| 🧠 **IA local** | Execução de modelos de linguagem e experimentação com aplicações de inteligência artificial através do Ollama. |
+| 📊 **Monitoramento** | Acompanhamento de métricas e disponibilidade dos serviços com Grafana, Prometheus e Uptime Kuma. |
+| 🔔 **Notificações** | Alertas de automações e serviços através do ntfy. |
+| 🌐 **Acesso remoto** | Conexão ao ambiente privado com Tailscale e publicação de serviços selecionados por Cloudflare Tunnel. |
 
 ---
 
-## 🧠 Arquitetura Inteligente
+## 📸 Registros do projeto
 
-O coração do sistema não usa "comandos de barra" engessados (como `/luz` ou `/nota`). O ecossistema é fluido e reativo através de um funil criado no **n8n**:
+Alguns registros da primeira versão do VMServer, quando o laboratório começou a integrar automação e inteligência artificial ao cotidiano.
 
-1. **Interceptação Segura:** O webhook do n8n (exposto via Cloudflare Tunnels) recebe mensagens do Telegram e usa um `If Node` para validar estritamente o meu `Chat ID`. Qualquer intruso é bloqueado na porta.
-2. **Cérebro (LLM):** A mensagem bruta é enviada à API da **Groq (Llama 3)**, que atua como um roteador de intenção (*Intent Routing*), classificando o que eu quero em tags precisas em milissegundos.
-3. **Switch de Ações:** Com base na tag da IA, o n8n roteia o fluxo para microsserviços específicos na rede local.
+<div align="center">
 
-![alt text](image-1.png)
+  <img src="./image-1.png" alt="Fluxo de automação da primeira versão do VMServer" width="95%" />
 
----
+  <p><em>Automação e integração entre os serviços do laboratório.</em></p>
 
-## ⚙️ Funcionalidades Implementadas
+  <img src="./image.png" alt="Demonstração da primeira versão do VMServer" width="85%" />
 
-### 📊 Raio-X do Servidor (`STATUS`)
-Ao perguntar *"Como está a máquina?"*, o n8n acessa o próprio host via **SSH**, executa um script bash nativo (`uptime`, uso de RAM e `docker ps`), formata o resultado em HTML e devolve um dashboard operacional direto no chat.
+  <p><em>Experiência com o assistente pessoal e os serviços integrados.</em></p>
 
-### 📝 Curadoria de Anotações (`ANOTAÇÕES`)
-Integrado ao **Blinko** (meu Segundo Cérebro local). O bot recebe uma ideia solta (ex: *"Anota aí pra mim que preciso estudar Docker"*). Uma segunda IA limpa o "lixo conversacional", estrutura a ideia em Markdown com hashtags e envia o JSON limpo via API REST (HTTP POST com Bearer Token) direto para o servidor.
-
-### 🏠 Automação Residencial (`CASA`)
-Integração local com lâmpadas e tomadas. Através do **Home Assistant**, basta pedir no Telegram para *"Acender a luz do escritório"*, e o n8n dispara a ação no HA em milissegundos, centralizando o controle IoT independente das Big Techs.
-
-### 💬 Conversação Contextual (`BATEPAPO`)
-Se a mensagem não for uma tarefa, uma IA assume a persona do VMSERVER — *"Uma inteligência prestativa e irônica rodando num Celeron guerreiro em Juatuba"* — mantendo a interatividade natural como um assistente pessoal genuíno.
-
-![alt text](image.png)
----
-
-## 🏗️ A Jornada de Construção
-
-O VMSERVER foi construído em fases, escalando de um simples laboratório caseiro para um ecossistema complexo:
-
-1. **Fundação (Hardware & SO):** Reforma e formatação do Celeron com Linux server-side para economizar processamento. Instalação do Docker e Portainer para orquestração visual.
-2. **Segurança (Zero Trust):** Implementação de **Tailscale** (VPN) para gestão interna (Exit Node / MagicDNS) e **Cloudflare Tunnels** para expor endpoints públicos de forma criptografada, sem abrir portas no roteador físico. O UFW foi configurado em modo restrito, confiando apenas nas interfaces `tailscale0` e `docker0`.
-3. **O Sistema Nervoso (n8n + Telegram):** Subida do n8n Self-Hosted. Criação do bot no BotFather e configuração de webhooks com validação estrita de usuário.
-4. **O Cérebro (Linguagem Natural):** Inserção do modelo Llama 3 (via Groq) no fluxo do n8n. Criação de Prompts de Sistema robustos com *Few-Shot Prompting* para garantir que a IA devolva apenas tags de roteamento.
-5. **Microsserviços (As Integrações):** Construção "na unha" das integrações via HTTP Request e SSH, conectando o n8n ao Blinko, ao SO Linux e ao Home Assistant.
+</div>
 
 ---
 
-## 🗺️ Roadmap Futuro
+## 💻 Hardware
 
-- [ ] **Mídia Automatizada (Calibre-Web):** Fazer o bot interceptar links no chat (livros/mangás) e acionar um script de download automático para a biblioteca local.
-- [x] **Auto-Healing:** Integrar o Uptime Kuma ao n8n para que o servidor reinicie contêineres automaticamente em caso de falhas.
-- [ ] **Nextcloud:** Implementar nuvem privada no HD de 500GB para backup automático de fotos e documentos corporativos.
-- [ ] **Open-WebUI + API:** Adicionar uma interface local de Inteligência Artificial processada via API (Gemini/OpenAI) para manter a performance do host intacta.
+O laboratório começou em um notebook reaproveitado e evoluiu para uma máquina com maior capacidade de processamento e armazenamento.
+
+| Componente | Configuração |
+| --- | --- |
+| 💻 **Servidor** | Samsung NP550XCJ |
+| ⚙️ **Processador** | Intel Core i5-10210U |
+| 🧩 **Memória RAM** | Aproximadamente 14 GiB disponíveis |
+| 💾 **Armazenamento** | SSD de 238 GB + HD de 1 TB |
+| 🐧 **Sistema operacional** | Ubuntu Server |
+| 📦 **Contêineres** | Docker e Docker Compose |
+
+*Configuração mais recente registrada em novembro de 2026.*
 
 ---
 
-<p align="center">
-  <i>"Transformando sucata em infraestrutura de ponta."</i><br>
-  Criado por <b><a href="https://victorvm.vercel.app/">Victor Mendes</a></b> | <a href="https://www.linkedin.com/in/victor-mendes-de-souza-728270234/">LinkedIn</a>
-</p>
+## 🚀 Stack tecnológica
+
+### Infraestrutura e gerenciamento
+
+- **[Ubuntu Server](https://ubuntu.com/server)** — Sistema operacional do servidor.
+- **[Docker](https://www.docker.com/)** e **Docker Compose** — Gerenciamento dos serviços em contêineres.
+- **[Portainer](https://www.portainer.io/)** — Administração visual de contêineres.
+- **[Heimdall](https://heimdall.site/)** — Painel de acesso aos serviços.
+
+### Automação e inteligência artificial
+
+- **[n8n](https://n8n.io/)** — Workflows e integrações.
+- **[Home Assistant](https://www.home-assistant.io/)** — Automação residencial.
+- **[Ollama](https://ollama.com/)** — Modelos de IA locais.
+- **[ntfy](https://ntfy.sh/)** — Notificações.
+
+### Monitoramento e observabilidade
+
+- **[Grafana](https://grafana.com/)** — Visualização de métricas.
+- **[Prometheus](https://prometheus.io/)** — Coleta de métricas.
+- **[Uptime Kuma](https://github.com/louislam/uptime-kuma)** — Monitoramento de disponibilidade.
+
+### Armazenamento e mídia
+
+- **[Nextcloud](https://nextcloud.com/)** — Nuvem pessoal.
+- **[Jellyfin](https://jellyfin.org/)** e **[Plex](https://www.plex.tv/)** — Biblioteca de mídia.
+- **Samba** — Compartilhamento de arquivos na rede local.
+
+### Rede e acesso
+
+- **[Tailscale](https://tailscale.com/)** — Acesso remoto à rede privada.
+- **[Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/)** — Exposição de serviços selecionados.
+
+---
+
+## 🌙 Projetos relacionados
+
+**[Khonshu — Personal AI Operating System](https://github.com/VictorrMendes/khonshu)**
+
+Sistema de inteligência artificial pessoal que reúne memória, conhecimento, ferramentas e automações. O HomeLab é o ambiente de experimentação e hospedagem dos meus projetos self-hosted.
+
+---
+
+<div align="center">
+
+Desenvolvido por **Victor Mendes** 🚀
+
+[GitHub](https://github.com/VictorrMendes) · [Portfólio](https://www.vmstorm.com.br) · [LinkedIn](https://www.linkedin.com/in/victor-mendes-de-souza-728270234/)
+
+_Transformando um notebook esquecido em um universo de possibilidades._
+
+</div>
